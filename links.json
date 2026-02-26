@@ -1,0 +1,52 @@
+{
+    "links": [
+        {
+            "title": "Главная",
+            "href": "https://khlebanton.github.io/znanie_inst/"
+        },
+        {
+            "title": "Преподы",
+            "href": "https://khlebanton.github.io/znanie_inst/prepods.html"
+        },
+        {
+            "title": "О нас",
+            "href": "https://khlebanton.github.io/znanie_inst/about.html"
+        },
+        {
+            "title": "Специальности",
+            "href": "https://khlebanton.github.io/znanie_inst/spec.html"
+        },
+        {
+            "title": "Специальности доп",
+            "href": "https://khlebanton.github.io/znanie_inst/spec_dop.html"
+        },
+        {
+            "title": "Доки",
+            "href": "https://khlebanton.github.io/znanie_inst/docks.html"
+        },
+        {
+            "title": "Контакты",
+            "href": "https://khlebanton.github.io/znanie_inst/contact.html"
+        },
+        {
+            "title": "Специальность карточка",
+            "href": "https://khlebanton.github.io/znanie_inst/spec_card.html"
+        },
+        {
+            "title": "Специальность доп карточка",
+            "href": "https://khlebanton.github.io/znanie_inst/spec_card-dop.html"
+        },
+        {
+            "title": "Новости",
+            "href": "https://khlebanton.github.io/znanie_inst/news.html"
+        },
+        {
+            "title": "Новости карточка",
+            "href": "https://khlebanton.github.io/znanie_inst/news-item.html"
+        },
+        {
+            "title": "404",
+            "href": "https://khlebanton.github.io/znanie_inst/404.html"
+        }
+    ]
+}

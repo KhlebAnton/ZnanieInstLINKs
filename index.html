@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта сайта</title>
+</head>
+<!-- 
+{
+    "title":"",
+    "href": ""
+}, 
+-->
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: #1b1b1b;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .main {
+            max-width: 1200px;
+            padding: 20px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .link_container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .link_item {
+            padding: 20px;
+            border: 1px solid #ffffff;
+            border-radius: 20px;
+            transition: all .3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+        }
+
+        .link_item:hover {
+            color: #1b1b1b;
+            background-color: #ffffff;
+        }
+
+        .hint {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .link_item__link {
+            opacity: .6;
+            font-size: 12px;
+        }
+
+        .link_item__title {
+            text-transform: uppercase;
+        }
+
+        .link_item__link {
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        @media (max-width:1200px) {
+            .link_container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width:800px) {
+            .link_container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+    <main class="main">
+        <h1>Знание Институт </h1>
+        
+        <div id="links-container" class="link_container">
+           
+
+
+        </div>
+    </main>
+    <script>
+        // Функция для загрузки и отображения ссылок
+        async function loadLinks() {
+            try {
+                // Загружаем файл links.json
+                const response = await fetch('./links.json');
+                const data = await response.json();
+                
+                // Получаем контейнер для ссылок
+                const container = document.getElementById('links-container');
+                
+                // Создаем ссылки для каждого элемента
+                data.links.forEach(link => {
+                    // Создаем элемент <a> с классом link_item
+                    const linkElement = document.createElement('a');
+                    linkElement.href = link.href;
+                    linkElement.className = 'link_item';
+                    
+                    // Создаем span для заголовка
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'link_item__title';
+                    titleSpan.textContent = link.title;
+                    
+                    // Создаем span для ссылки
+                    const linkSpan = document.createElement('span');
+                    linkSpan.className = 'link_item__link';
+                    linkSpan.textContent = link.href;
+                    
+                    // Добавляем spans в ссылку
+                    linkElement.appendChild(titleSpan);
+                    linkElement.appendChild(linkSpan);
+                    
+                    // Добавляем ссылку в контейнер
+                    container.appendChild(linkElement);
+                });
+            } catch (error) {
+                console.error('Ошибка при загрузке ссылок:', error);
+                document.getElementById('links-container').innerHTML = 
+                    '<p style="color: red;">Ошибка при загрузке ссылок. Проверьте, что файл links.json доступен.</p>';
+            }
+        }
+
+        // Загружаем ссылки после загрузки страницы
+        document.addEventListener('DOMContentLoaded', loadLinks);
+    </script>
+</body>
+
+</html>
